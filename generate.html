@@ -121,7 +121,7 @@ textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper-2);
 
   <button class="go" id="go" type="button">ליצור סקיצה</button>
   <div id="out"></div>
-  <p class="note">הסקיצה נוצרת בבינה מלאכותית, ולכן היא רעיון לעבודה ולא עבודה של ילד. אין בה כתב, כי הכלי לא יודע לכתוב בעברית: את הכותרת והטקסט מוסיפים בעצמכם. יש מספר מוגבל של סקיצות ביום.</p>
+  <p class="note">הסקיצה נוצרת בבינה מלאכותית, ולכן היא רעיון לעבודה ולא עבודה של ילד. אין בה כתב, כי הכלי לא יודע לכתוב בעברית: את הכותרת והטקסט מוסיפים בעצמכם. יש מספר מוגבל של סקיצות ביום. כל סקיצה נשמרת גם ב<a href="pool.html">מאגר המחולל</a>, שכולם יכולים לצפות בו ולהשתמש בו.</p>
 </div>
 
 <script>
@@ -135,6 +135,7 @@ $('#go').addEventListener('click', async () => {
   if (busy) return;
   const req = {op:'generate', subject:$('#subject').value, grade:$('#grade').value, topic:$('#topic').value.trim(),
     idea:$('#idea').value.trim(), shape:$('#shape').value};
+  try { req.seen = !!localStorage.getItem('genUsed'); req.noStats = !!localStorage.getItem('noStats'); } catch(e){}
   if (!req.topic) { $('#topic').focus(); $('#out').innerHTML = '<div class="err">צריך לכתוב נושא.</div>'; return; }
   busy = true; $('#go').disabled = true; $('#go').textContent = 'מצייר…';
   $('#out').innerHTML = '<div class="wait">מכינים שתי אפשרויות. זה לוקח בערך חצי דקה.</div>';
@@ -148,6 +149,7 @@ $('#go').addEventListener('click', async () => {
   } catch(e) { r = {ok:false, reason:'תקלה בחיבור. נסו שוב.'}; }
   busy = false; $('#go').disabled = false; $('#go').textContent = 'ליצור סקיצה נוספת';
   if (!r || !r.ok) { $('#out').innerHTML = `<div class="err">${esc(r && r.reason || 'הסקיצה לא נוצרה. נסו שוב.')}</div>`; return; }
+  try { localStorage.setItem('genUsed', '1'); } catch(e){}
   const imgs = (r.images && r.images.length ? r.images : [r.image]).filter(Boolean);
   const base = 'סקיצה - ' + req.topic.replace(/[\\/:*?"<>|]/g, '');
   $('#out').innerHTML = `<div class="result">
@@ -158,6 +160,7 @@ $('#go').addEventListener('click', async () => {
     }).join('')}</div>
     ${r.title ? `<h2>${esc(r.title)}</h2>` : ''}
     ${r.text ? `<p>${esc(r.text)}</p>` : ''}
+    ${r.pool ? '<p class="note">הסקיצות נוספו ל<a href="pool.html">מאגר המחולל</a>. הן יופיעו שם בעוד דקה או שתיים.</p>' : ''}
   </div>`;
 });
 })();</script>

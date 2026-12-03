@@ -1,8 +1,8 @@
 // Service worker: lets the gallery install as an app and reopen offline.
 // Page + data: network first (so updates show up), falling back to cache.
 // Image packs (t*/f*): cache first; each pack is cached the first time it is viewed.
-const VERSION = 'v17';
-const SHELL = ['./', 'index.html', 'upload.html', 'generate.html', 'data.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const VERSION = 'v18';
+const SHELL = ['./', 'index.html', 'upload.html', 'generate.html', 'pool.html', 'data.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   // cache: 'reload' so the new version never stores a stale copy from the browser's HTTP cache

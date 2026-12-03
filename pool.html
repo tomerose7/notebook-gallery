@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מאגר המחולל</title>
+<meta name="description" content="כל הסקיצות שמחולל עבודות המחברת יצר, לצפייה ולשימוש חופשי.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a64ad">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@400;600;700&display=swap">
+<style>
+:root{
+  --paper:#f6f4f9; --paper-2:#fffdfb; --ink:#3a3352; --ink-soft:#6c6585; --line:#ddd6e8;
+  --accent:#7a64ad; --accent-ink:#fff; --ok:#4d8a5a; --ok-bg:#e3efdc; --bad:#b0564f; --bad-bg:#f6e0dd;
+  --sky:#bcd6ec; --rose:#f1c6c2; --gold:#f3dca2; --lilac:#d8c9ea;
+  --shadow:0 1px 2px rgba(58,51,82,.08),0 8px 24px -12px rgba(58,51,82,.25);
+  --f-display:"Bellefair","Frank Ruhl Libre","David",serif;
+  --f-body:"Assistant","Segoe UI","Arial Hebrew",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#1d1a2a; --paper-2:#26223a; --ink:#ece7f6; --ink-soft:#b2abc8; --line:#3a3552; --accent:#b9a6ee; --accent-ink:#1d1a2a;
+  --ok:#9fd3a8; --ok-bg:#24352a; --bad:#f0a49c; --bad-bg:#3d2626; --sky:#2c3d55; --rose:#4a2f3a; --gold:#4a4128; --lilac:#3b3156; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1d1a2a; --paper-2:#26223a; --ink:#ece7f6; --ink-soft:#b2abc8; --line:#3a3552; --accent:#b9a6ee; --accent-ink:#1d1a2a;
+  --ok:#9fd3a8; --ok-bg:#24352a; --bad:#f0a49c; --bad-bg:#3d2626; --sky:#2c3d55; --rose:#4a2f3a; --gold:#4a4128; --lilac:#3b3156; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  background:radial-gradient(70% 50% at 90% 0%,color-mix(in srgb,var(--sky) 60%,transparent),transparent 70%),
+             radial-gradient(60% 45% at 0% 100%,color-mix(in srgb,var(--rose) 55%,transparent),transparent 70%),var(--paper);
+  background-attachment:fixed;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto;padding-block:24px 56px;display:flex;flex-direction:column;gap:20px}
+a{color:inherit}
+.back{font-size:.95rem;color:var(--ink-soft);text-decoration:none}
+h1{font-family:var(--f-display);font-weight:400;font-size:2.4rem;line-height:1.1;margin:0}
+.lede{margin:4px 0 0;color:var(--ink-soft)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bar input,.bar select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-width:0}
+.bar input{flex:1 1 220px}
+.go{font:inherit;font-weight:600;border:0;border-radius:999px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);text-decoration:none;white-space:nowrap}
+.count{color:var(--ink-soft);font-size:.92rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;background:var(--paper-2);box-shadow:var(--shadow);min-width:0}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pics.one{grid-template-columns:1fr}
+.pics a{display:block;border-radius:8px;overflow:hidden;background:var(--lilac);aspect-ratio:3/4}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}
+.card h2{font-family:var(--f-display);font-weight:400;font-size:1.35rem;line-height:1.2;margin:0}
+.card small{color:var(--ink-soft);font-size:.85rem}
+.card p{margin:0;font-size:.92rem;line-height:1.45}
+.dl{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem}
+.empty,.err{padding:14px;border-radius:12px;background:var(--paper-2);color:var(--ink-soft)}
+.note{font-size:.88rem;color:var(--ink-soft);margin:0}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(20,16,30,.8)}
+dialog img{max-width:96vw;max-height:88vh;display:block;border-radius:8px}
+dialog .x{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+dialog .x a,dialog .x button{font:inherit;color:#fff;background:rgba(255,255,255,.15);border:0;border-radius:999px;padding:8px 16px;text-decoration:none;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">→ לגלריה</a>
+  <div>
+    <h1>מאגר המחולל</h1>
+    <p class="lede">כל הסקיצות שמחולל עבודות המחברת יצר. אפשר לצפות, לשמור ולהשתמש בהן בחופשיות.</p>
+  </div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="חיפוש לפי נושא או כותרת" aria-label="חיפוש">
+    <select id="subj" aria-label="מקצוע"><option value="">כל המקצועות</option></select>
+    <a class="go" href="generate.html">ליצור סקיצה חדשה</a>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <p class="note">הסקיצות נוצרו בבינה מלאכותית. הן רעיונות לעבודה, ולא עבודות של ילדים.</p>
+</div>
+<dialog id="big"><img alt=""><div class="x"><a download>שמירה</a><button type="button">סגירה</button></div></dialog>
+
+<script>
+(function(){
+const RAW = 'https://raw.githubusercontent.com/tomerose7/notebook-gallery/main/';
+const SUBJ = {torah:'תורה', navi:'נביא', moadim:'מועדים', mishna:'משנה', math:'חשבון', lang:'שפה', handasa:'הנדסה',
+  madaim:'מדעים', geo:'גיאוגרפיה', crafts:'בעלי מלאכה', eretz:'ארץ ישראל'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day = s => { const [y,m,d] = String(s).slice(0,10).split('-'); return d ? `${+d}/${+m}/${y}` : ''; };
+let all = [];
+
+async function load(){
+  let list = null;
+  for (const u of [RAW + 'gen.json?' + Date.now(), 'gen.json?' + Date.now()]) {
+    try { const r = await fetch(u); if (r.status === 404) { list = []; break; } if (r.ok) { list = await r.json(); break; } } catch(e){}
+  }
+  if (!list) { $('#grid').innerHTML = '<div class="err">לא הצלחתי לטעון את המאגר. נסו לרענן.</div>'; return; }
+  all = list.filter(e => e && !e.hidden && Array.isArray(e.files) && e.files.length);
+  const used = [...new Set(all.map(e => e.s).filter(s => SUBJ[s]))];
+  $('#subj').insertAdjacentHTML('beforeend', used.map(s => `<option value="${s}">${SUBJ[s]}</option>`).join(''));
+  draw();
+}
+
+function draw(){
+  const q = $('#q').value.trim(), s = $('#subj').value;
+  const show = all.filter(e => (!s || e.s === s) && (!q || [e.title, e.topic, e.text].join(' ').includes(q)));
+  $('#count').textContent = all.length ? `${show.length} מתוך ${all.length} סקיצות` : '';
+  if (!all.length) { $('#grid').innerHTML = '<div class="empty">עדיין אין כאן סקיצות. <a href="generate.html">ליצור את הראשונה</a></div>'; return; }
+  $('#grid').innerHTML = show.map(e => {
+    const name = String(e.title || e.topic || 'סקיצה').replace(/[\\/:*?"<>|]/g, '');
+    const meta = [SUBJ[e.s], e.g ? 'כיתה ' + e.g : '', day(e.at)].filter(Boolean).join(' · ');
+    return `<article class="card">
+      <div class="pics${e.files.length < 2 ? ' one' : ''}">${e.files.map((f, i) =>
+        `<a href="${esc(f)}" data-name="${esc(name + ' ' + (i + 1) + f.slice(f.lastIndexOf('.')))}"><img loading="lazy" src="${esc(f)}" data-raw="${esc(RAW + f)}" alt="סקיצה ${i + 1}: ${esc(e.title || e.topic)}"></a>`).join('')}</div>
+      ${e.title ? `<h2>${esc(e.title)}</h2>` : ''}
+      <small>${esc(e.topic)}${meta ? ' · ' + esc(meta) : ''}</small>
+      ${e.text ? `<p>${esc(e.text)}</p>` : ''}
+    </article>`;
+  }).join('') || '<div class="empty">לא נמצאו סקיצות.</div>';
+  // a new picture may not be on the site yet (it takes a minute or two): fall back to the repo copy
+  $('#grid').querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
+    if (img.dataset.raw && img.src !== img.dataset.raw) { img.src = img.dataset.raw; img.parentNode.href = img.dataset.raw; } }, {once:false}));
+}
+
+$('#grid').addEventListener('click', ev => {
+  const a = ev.target.closest('.pics a'); if (!a || !window.HTMLDialogElement) return;
+  ev.preventDefault();
+  const d = $('#big'), img = a.querySelector('img');
+  d.querySelector('img').src = img.src; d.querySelector('img').alt = img.alt;
+  const dl = d.querySelector('a'); dl.href = img.src; dl.download = a.dataset.name;
+  d.showModal();
+});
+$('#big button').addEventListener('click', () => $('#big').close());
+$('#big').addEventListener('click', ev => { if (ev.target === $('#big')) $('#big').close(); });
+$('#q').addEventListener('input', draw);
+$('#subj').addEventListener('change', draw);
+load();
+})();</script>
+</body>
+</html>
