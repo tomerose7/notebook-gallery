@@ -67,7 +67,10 @@ select,input[type=text]{font:inherit;font-size:1rem;color:var(--ink);background:
 @media (max-width:420px){.fields{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.list li.busy b::after{animation:none}}
 .result{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:14px;background:var(--paper-2);box-shadow:var(--shadow)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts figure{margin:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .result img{width:100%;height:auto;border-radius:8px;display:block;background:var(--lilac)}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
 .result h2{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1.2;margin:0}
 .result p{margin:0;white-space:pre-line}
 .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -84,7 +87,7 @@ textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper-2);
   <a class="back" href="./">→ לגלריה</a>
   <div>
     <h1>מחולל עבודות מחברת</h1>
-    <p class="lede">כותבים מקצוע, נושא ושכבה, ומקבלים סקיצה של עמוד מחברת בסגנון העבודות בגלריה, עם הצעה לכותרת ולטקסט.</p>
+    <p class="lede">כותבים מקצוע, נושא ושכבה, ומקבלים שתי סקיצות של עמוד מחברת בסגנון העבודות בגלריה, עם הצעה לכותרת ולטקסט.</p>
   </div>
 
   <fieldset>
@@ -118,7 +121,7 @@ textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper-2);
 
   <button class="go" id="go" type="button">ליצור סקיצה</button>
   <div id="out"></div>
-  <p class="note">הסקיצה נוצרת בבינה מלאכותית, ולכן היא רעיון לעבודה ולא עבודה של ילד. אין בה כתב, כי הכלי לא יודע לכתוב בעברית: את הטקסט כותבים מתחת לציור. יש מספר מוגבל של סקיצות ביום.</p>
+  <p class="note">הסקיצה נוצרת בבינה מלאכותית, ולכן היא רעיון לעבודה ולא עבודה של ילד. אין בה כתב, כי הכלי לא יודע לכתוב בעברית: את הכותרת והטקסט מוסיפים בעצמכם. יש מספר מוגבל של סקיצות ביום.</p>
 </div>
 
 <script>
@@ -134,7 +137,7 @@ $('#go').addEventListener('click', async () => {
     idea:$('#idea').value.trim(), shape:$('#shape').value};
   if (!req.topic) { $('#topic').focus(); $('#out').innerHTML = '<div class="err">צריך לכתוב נושא.</div>'; return; }
   busy = true; $('#go').disabled = true; $('#go').textContent = 'מצייר…';
-  $('#out').innerHTML = '<div class="wait">מכינים את הסקיצה. זה לוקח בערך חצי דקה.</div>';
+  $('#out').innerHTML = '<div class="wait">מכינים שתי אפשרויות. זה לוקח בערך חצי דקה.</div>';
   let r;
   try {
     for (let i = 0; i < 2; i++) {
@@ -145,14 +148,16 @@ $('#go').addEventListener('click', async () => {
   } catch(e) { r = {ok:false, reason:'תקלה בחיבור. נסו שוב.'}; }
   busy = false; $('#go').disabled = false; $('#go').textContent = 'ליצור סקיצה נוספת';
   if (!r || !r.ok) { $('#out').innerHTML = `<div class="err">${esc(r && r.reason || 'הסקיצה לא נוצרה. נסו שוב.')}</div>`; return; }
-  const png = r.image.startsWith('iVBOR');
-  const src = `data:image/${png ? 'png' : 'jpeg'};base64,` + r.image;
-  const name = 'סקיצה - ' + req.topic.replace(/[\/:*?"<>|]/g, '') + (png ? '.png' : '.jpg');
+  const imgs = (r.images && r.images.length ? r.images : [r.image]).filter(Boolean);
+  const base = 'סקיצה - ' + req.topic.replace(/[\\/:*?"<>|]/g, '');
   $('#out').innerHTML = `<div class="result">
-    <img alt="סקיצה של עמוד מחברת: ${esc(req.topic)}" src="${src}">
+    <div class="opts">${imgs.map((b64, i) => {
+      const png = b64.startsWith('iVBOR'), src = `data:image/${png ? 'png' : 'jpeg'};base64,` + b64;
+      return `<figure><img alt="אפשרות ${i + 1}: סקיצה של עמוד מחברת, ${esc(req.topic)}" src="${src}">
+        <a class="ghost" download="${esc(base + (imgs.length > 1 ? ' ' + (i + 1) : '') + (png ? '.png' : '.jpg'))}" href="${src}">שמירת אפשרות ${i + 1}</a></figure>`;
+    }).join('')}</div>
     ${r.title ? `<h2>${esc(r.title)}</h2>` : ''}
     ${r.text ? `<p>${esc(r.text)}</p>` : ''}
-    <div class="row"><a class="ghost" download="${esc(name)}" href="${src}">שמירת התמונה</a></div>
   </div>`;
 });
 })();</script>
